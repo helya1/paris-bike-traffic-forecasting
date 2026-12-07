@@ -1,0 +1,28 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+
+# Data and training caches
+/data/*
+!/data/README.md
+/results/
+*.pt
+*.pth
+*.npz
+*.csv.xz
+*.csv.gz
+
+# Local and build files
+.DS_Store
+Thumbs.db
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out

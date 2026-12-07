@@ -1,0 +1,7 @@
+numpy
+pandas==2.2.3
+matplotlib
+torch>=2.6
+IPython
+notebook
+ipykernel
