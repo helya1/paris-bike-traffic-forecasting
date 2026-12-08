@@ -1,4 +1,9 @@
 # Paris Bike Traffic Forecasting
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![Statistics](https://img.shields.io/badge/Statistics-00798C)
+![Academic Project](https://img.shields.io/badge/Project-Academic-172A45)
 
 **24-hour bicycle traffic forecasting using MLP and 1D CNN architectures**
 
