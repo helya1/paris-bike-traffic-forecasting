@@ -51,7 +51,7 @@ Other limitations include a single held-out test year, a short seasonal validati
 ## Repository contents
 
 - `paris_bike_traffic_forecasting.ipynb` — complete analysis and implementation in French, with saved outputs.
-- `presentation/` — academic presentation (add the final corrected PDF before publishing).
+- `presentation/` — academic presentation.
 - `figures/` — selected plots from the notebook.
 - `data/README.md` — input data requirements and provenance.
 - `requirements.txt` — Python dependencies.
@@ -73,6 +73,3 @@ jupyter notebook paris_bike_traffic_forecasting.ipynb
 
 Place the two course input files in `data/` as described in [data/README.md](data/README.md). Weather files are downloaded automatically if absent. Run the notebook from the first cell to the last. A CUDA GPU is recommended for the full training grid; the code falls back to CPU. Training outputs are cached in `results/`, which is not included in this repository. The original notebook records a Tesla T4, PyTorch 2.14.1+cu130 and pandas 2.2.3. The dependency list is a starting point, not a fully locked or independently tested environment. Weather data files may be revised upstream; exact numerical reproduction requires the original snapshots and matching software/hardware.
 
-## Academic context and attribution
-
-Academic coursework, Master 2 Statistics, University of Strasbourg (2026). The notebook documents assistance from ChatGPT and Claude for programming, methodological reflection and writing. The author is responsible for the analysis and conclusions. Data sources and course-provided materials retain their original rights; no redistribution permission is implied. See the [data documentation](data/README.md).
