@@ -1,0 +1,46 @@
+name: Notebook Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-notebook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install validation tools
+        run: pip install nbformat ipython
+
+      - name: Validate Jupyter Notebook
+        run: |
+          python - <<'PY'
+          import ast
+          import nbformat
+          from IPython.core.inputtransformer2 import TransformerManager
+
+          path = "paris_bike_traffic_forecasting.ipynb"
+          nb = nbformat.read(path, as_version=4)
+
+          nbformat.validate(nb)
+          transformer = TransformerManager()
+
+          for i, cell in enumerate(nb.cells):
+              if cell.cell_type == "code":
+                  ast.parse(transformer.transform_cell(cell.source))
+
+                  for output in cell.get("outputs", []):
+                      assert output.output_type != "error", \
+                          f"Recorded error in cell {i}"
+
+          print("Notebook validation passed.")
+          PY
