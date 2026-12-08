@@ -4,6 +4,7 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 ![Statistics](https://img.shields.io/badge/Statistics-00798C)
 ![Academic Project](https://img.shields.io/badge/Project-Academic-172A45)
+[![Notebook Validation](https://github.com/helya1/paris-bike-traffic-forecasting/actions/workflows/notebook-check.yml/badge.svg)](https://github.com/helya1/paris-bike-traffic-forecasting/actions/workflows/notebook-check.yml)
 
 **24-hour bicycle traffic forecasting using MLP and 1D CNN architectures**
 
