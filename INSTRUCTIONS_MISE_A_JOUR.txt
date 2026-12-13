@@ -1,0 +1,6 @@
+Copier les fichiers du ZIP dans le dépôt existant (remplacer les fichiers portant le même nom).
+Ne pas copier ce fichier d instructions dans le dépôt.
+Conserver figures/weekly_forecast.png, requirements.txt, .gitignore et .github/workflows/notebook-check.yml.
+Supprimer le fichier download (copie de .gitignore).
+Les deux données actuellement suivies par Git doivent être retirées du dépôt si leur redistribution n est pas autorisée ou vérifiée, en conservant une copie locale. Le data/README.md fourni suppose leur retrait.
+La copie GitHub du notebook utilise des liens relatifs vers les deux figures et corrige trois coquilles rédactionnelles; aucun code ni résultat modifié.

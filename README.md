@@ -22,7 +22,7 @@ The study covers 2023–2025: approximately 3.87 million raw records, 130 retain
 - Data quality analysis: multiple counting channels, renamed counters, sensor outages, outliers and potentially non-random missing observations.
 - Causal preprocessing of historical traffic, observation masks and training-only scaling.
 - Temporal split: training (Jan 29, 2023–Sep 30, 2024), validation (Oct–Dec 2024), and held-out test (2025).
-- Comparison of a weekly seasonal naive baseline, MLP, 1D CNN, and a parameter-matched MLP+ control.
+- Comparison of a weekly seasonal naive baseline, MLP, 1D CNN, and an MLP+ control with a comparable parameter count.
 - Four history lengths (1, 7, 14 and 28 days), with and without observed target-day weather, and three random seeds per main configuration.
 - Masked MAE training objective, WAPE-based validation and evaluation, block bootstrap, ablation studies, and weather sensitivity experiments.
 
@@ -38,11 +38,16 @@ Test performance in 2025 (lower WAPE is better). Individual-model results are me
 | MLP | 14 days | Observed | 14.68 ± 0.07 |
 | CNN 1D | 7 days | Observed | 14.93 ± 0.28 |
 | Ensemble of 3 MLPs | 14 days | Observed | 14.24 |
+| Ensemble of 3 CNNs | 7 days | Observed | 14.43 |
 | Mixed ensemble (3 MLPs + 3 CNNs) | 14 / 7 days | Observed | 14.12 |
 
-The mixed ensemble reduces WAPE by approximately 45.2% relative to the weekly naive baseline, under the observed-weather scenario. The MLP has a lower mean WAPE in all eight matched main configurations. Six of eight individual 95% block-bootstrap intervals favor the MLP; two are inconclusive. The intervals are conditional on the trained models.
+For a midnight forecast without target-day weather, the selected 7-day MLP reduces WAPE by 33.3% relative to the weekly naive baseline. The mixed ensemble achieves the lowest observed WAPE (45.2% relative reduction), but it is exploratory and uses observed target-day weather. The MLP has a lower mean WAPE in all eight matched main configurations. Six of eight individual 95% block-bootstrap intervals favor the MLP; two are inconclusive. These individual intervals are not adjusted for multiple comparisons and are conditional on the trained models; they compare averaged predictions, not mean individual WAPEs.
 
 ![WAPE by history length and model](figures/wape_by_history.png)
+
+### Traffic profiles
+
+![Hourly profiles and daily traffic evolution, fixed panel of 91 counters](figures/traffic_profiles.png)
 
 ### Example of hourly predictions
 
@@ -56,8 +61,8 @@ Other limitations include a single held-out test year, a short seasonal validati
 
 ## Repository contents
 
-- `paris_bike_traffic_forecasting.ipynb` — complete analysis and implementation in French, with saved outputs.
-- `presentation/` — academic presentation.
+- `paris_bike_traffic_forecasting.ipynb` — final report and appendices in French, with code and saved outputs (109 cells).
+- [`presentation/presentation.pdf`](presentation/presentation.pdf) — 20-minute defense slides (18 main slides and 8 backup slides).
 - `figures/` — selected plots from the notebook.
 - `data/README.md` — input data requirements and provenance.
 - `requirements.txt` — Python dependencies.
@@ -77,5 +82,8 @@ python -m pip install -r requirements.txt
 jupyter notebook paris_bike_traffic_forecasting.ipynb
 ```
 
-Place the two course input files in `data/` as described in [data/README.md](data/README.md). Weather files are downloaded automatically if absent. Run the notebook from the first cell to the last. A CUDA GPU is recommended for the full training grid; the code falls back to CPU. Training outputs are cached in `results/`, which is not included in this repository. The original notebook records a Tesla T4, PyTorch 2.14.1+cu130 and pandas 2.2.3. The dependency list is a starting point, not a fully locked or independently tested environment. Weather data files may be revised upstream; exact numerical reproduction requires the original snapshots and matching software/hardware.
+Place the two course input files in `data/` as described in [data/README.md](data/README.md). Weather files are downloaded automatically if absent. Run the notebook from the first cell to the last. A CUDA GPU is recommended for the full training grid; the code falls back to CPU. Training outputs are cached in `results/`, which is not included in this repository. The recorded training environment includes a Tesla T4, PyTorch 2.14.1+cu130 and pandas 2.2.3. The dependency list is a starting point, not a fully locked or independently tested environment. Weather data files may be revised upstream; exact numerical reproduction requires the original snapshots and matching software/hardware.
 
+## Validation and AI assistance
+
+The GitHub Actions workflow checks notebook structure, Python syntax and recorded execution errors; it does not rerun training. The final report was revised without rerunning the full training grid. ChatGPT and Claude were used for code review, consistency checks and writing assistance, as described in Appendix A.3 of the notebook.
